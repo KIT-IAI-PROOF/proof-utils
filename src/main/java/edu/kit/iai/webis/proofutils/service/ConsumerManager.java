@@ -38,18 +38,18 @@ public class ConsumerManager {
     	Objects.requireNonNull(queueName, "queue name must be given!");
     	AbstractMQReceiver receiver = null;
     	switch (type) {
-			case SYNC: {
+			case SYNC -> {
 		    	receiver = new MQSyncReceiver(this.connectionFactory, queueName, messageListener);
 			}
-			case VALUE: {
+			case VALUE -> {
 				receiver = new MQValueReceiver(this.connectionFactory, queueName, messageListener);
 			}
-			case NOTIFY: {
+			case NOTIFY -> {
 				receiver = new MQNotifyReceiver(this.connectionFactory, queueName, messageListener);
 			}
     	}
     	this.receivers.put(queueName, receiver);
-    	LoggingHelper.debug().log("Receiver %s instanciated", queueName);
+    	LoggingHelper.debug().log("%s %s instantiated", receiver.getClass().getSimpleName(), queueName);
     	return receiver;
     }
 
