@@ -49,7 +49,7 @@ public class ConsumerManager {
 			}
     	}
     	this.receivers.put(queueName, receiver);
-    	LoggingHelper.debug().log("%s %s instantiated", receiver.getClass().getName(), queueName);
+    	LoggingHelper.debug().log("%s %s instantiated", receiver.getClass().getSimpleName(), queueName);
     	return receiver;
     }
 
